@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hi Tech Gadgets</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    body {
+        margin: 0;
+        font-family: 'Inter', Arial, sans-serif;
+        background: #0f0f0f;
+        color: #d0d0d0;
+    }
+
+    /* Hide all pages by default */
+    .page {
+        display: none;
+    }
+
+    .page.active {
+        display: block;
+    }
+
+    /* NAVBAR */
+    .navbar {
+        width: 100%;
+        background: #000;
+        padding: 18px 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 60px;
+        border-bottom: 1px solid #1a1a1a;
+    }
+
+    .navbar img {
+        height: 42px;
+    }
+
+    .navbar-title {
+        color: #ffffff;
+        font-size: 26px;
+        font-weight: bold;
+        margin-left: 12px;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 50px;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .nav-links a {
+        color: #fff;
+        text-decoration: none;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+        color: #00d0ff;
+        transform: scale(1.05);
+    }
+
+    /* HOME PAGE */
+    .home-main {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 80px 40px;
+        gap: 60px;
+        min-height: 70vh;
+    }
+
+    .image-box {
+        width: 350px;
+        height: 350px;
+        border: 1px solid #0f4c81;
+        border-radius: 8px;
+        padding: 10px;
+        background: #1a1a1a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        color: #888;
+    }
+
+    .text-box {
+        max-width: 500px;
+    }
+
+    .text-box h1 {
+        font-size: 36px;
+        margin: 0 0 10px 0;
+        color: white;
+    }
+
+    .text-box h3 {
+        font-size: 18px;
+        font-weight: normal;
+        margin: 0 0 20px 0;
+        color: #d0d0d0;
+    }
+
+    .text-box p {
+        color: #888;
+        line-height: 1.6;
+        margin-bottom: 30px;
+    }
+
+    .explore-btn {
+        background: #444;
+        border: none;
+        padding: 12px 30px;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        border-radius: 4px;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    .explore-btn:hover {
+        background: #555;
+    }
+
+    /* PRODUCTS PAGE */
+    .products-title {
+        text-align: center;
+        margin-top: 50px;
+        font-size: 45px;
+        color: white;
+    }
+
+    .products-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 45px;
+        margin-top: 40px;
+        padding: 20px;
+        padding-bottom: 60px;
+    }
+
+    .card {
+        background: #2e2e2e;
+        width: 220px;
+        padding: 15px;
+        border-radius: 8px;
+        text-align: left;
+    }
+
+    .card img {
+        width: 100%;
+        height: 150px;
+        background: #3a3a3a;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #666;
+        object-fit: contain;
+    }
+
+    .card h3 {
+        margin: 10px 0 5px 0;
+        font-size: 16px;
+        color: white;
+    }
+
+    .price {
+        color: #00d0ff;
+        font-size: 20px;
+        margin: 10px 0 6px;
+        font-weight: bold;
+    }
+
+    .add-btn {
+        background: white;
+        color: black;
+        padding: 10px 25px;
+        border: none;
+        border-radius: 25px;
+        font-size: 17px;
+        margin-top: 15px;
+        cursor: pointer;
+        display: block;
+        width: 100%;
+        font-weight: bold;
+    }
+
+    .add-btn:hover {
+        background: #e0e0e0;
+    }
+
+    /* BESTSELLING PAGE */
+    .bestselling-title {
+        text-align: center;
+        margin-top: 50px;
+        font-size: 42px;
+        color: white;
+    }
+
+    /* LOGIN PAGE */
+    .login-container {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        padding: 80px;
+        min-height: 70vh;
+        gap: 40px;
+    }
+
+    .left-image-box {
+        width: 300px;
+        height: 300px;
+        background: #2c2c2c;
+        border-radius: 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #aaaaaa;
+        font-size: 16px;
+        border: 1px solid #3a3a3a;
+    }
+
+    .login-box {
+        width: 350px;
+    }
+
+    .login-box h2 {
+        font-size: 28px;
+        margin-bottom: 25px;
+        color: white;
+    }
+
+    .login-box input {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 18px;
+        background: #3a3a3a;
+        border: none;
+        color: white;
+        border-radius: 4px;
+        font-size: 15px;
+    }
+
+    .login-btn, .signup-btn {
+        background: black;
+        padding: 10px 25px;
+        border: none;
+        border-radius: 20px;
+        color: white;
+        cursor: pointer;
+        font-size: 14px;
+        transition: 0.25s;
+    }
+
+    .login-btn:hover, .signup-btn:hover {
+        background: #222;
+        transform: scale(1.06);
+    }
+
+    .signup-text {
+        margin-top: 20px;
+        font-size: 14px;
+        color: #d0d0d0;
+    }
+
+    /* SIGNUP PAGE */
+    .signup-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 70px 100px;
+        min-height: 70vh;
+        gap: 40px;
+    }
+
+    .logo-large {
+        width: 350px;
+        height: 350px;
+        background: #2c2c2c;
+        border-radius: 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #aaa;
+        font-size: 18px;
+        border: 1px solid #3a3a3a;
+    }
+
+    .form-box {
+        width: 360px;
+        max-width: 100%;
+    }
+
+    .form-box h2 {
+        margin-bottom: 25px;
+        font-size: 28px;
+        font-weight: 600;
+        color: white;
+    }
+
+    .input {
+        width: 100%;
+        background: #3a3a3a;
+        padding: 14px;
+        border: none;
+        outline: none;
+        color: white;
+        margin-bottom: 15px;
+        font-size: 15px;
+        border-radius: 5px;
+        transition: 0.2s;
+    }
+
+    .input:focus {
+        background: #4a4a4a;
+    }
+
+    .password-row {
+        display: flex;
+        align-items: center;
+        background: #3a3a3a;
+        margin-bottom: 15px;
+        border-radius: 5px;
+        transition: 0.2s;
+    }
+
+    .password-row input {
+        flex: 1;
+        padding: 14px;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: white;
+        font-size: 15px;
+    }
+
+    .password-row:hover {
+        background: #4a4a4a;
+    }
+
+    .password-row span {
+        padding-right: 12px;
+        cursor: pointer;
+        font-size: 18px;
+        user-select: none;
+    }
+
+    .btn {
+        background: #000;
+        color: white;
+        padding: 12px 20px;
+        border-radius: 25px;
+        border: none;
+        cursor: pointer;
+        margin-top: 10px;
+        font-size: 15px;
+        transition: 0.25s;
+    }
+
+    .btn:hover {
+        background: #222;
+        transform: scale(1.06);
+    }
+
+    /* CHECKOUT PAGE */
+    .checkout-container {
+        display: flex;
+        justify-content: space-between;
+        padding: 40px 60px;
+        gap: 40px;
+    }
+
+    .checkout-left {
+        width: 45%;
+    }
+
+    .checkout-right {
+        width: 45%;
+    }
+
+    .checkout-container h2 {
+        font-size: 26px;
+        margin-bottom: 12px;
+        color: white;
+    }
+
+    .input-box {
+        background: #505050;
+        padding: 14px;
+        border-radius: 4px;
+        margin-bottom: 14px;
+        font-weight: bold;
+        width: 75%;
+        text-align: center;
+        color: white;
+    }
+
+    .payments {
+        margin-top: 20px;
+        width: 75%;
+    }
+
+    .pay-option {
+        display: flex;
+        align-items: center;
+        border: 1px solid #777;
+        padding: 14px;
+        margin-bottom: 8px;
+        border-radius: 4px;
+        background: #333;
+        font-size: 16px;
+        color: #d0d0d0;
+        cursor: pointer;
+    }
+
+    .radio {
+        width: 22px;
+        height: 22px;
+        border: 2px solid #999;
+        border-radius: 50%;
+        margin-right: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .radio.fill {
+        background: #00d0ff;
+        border-color: #00d0ff;
+    }
+
+    .summary-box {
+        background: #3a3a3a;
+        height: 300px;
+        padding: 20px;
+        border-radius: 4px;
+    }
+
+    .summary-title {
+        font-size: 26px;
+        margin-bottom: 20px;
+        color: white;
+    }
+
+    .summary-text {
+        margin-top: 30px;
+        font-size: 20px;
+        color: #e0e0e0;
+    }
+
+    .summary-total {
+        margin-top: 60px;
+        font-size: 24px;
+        font-weight: bold;
+        color: white;
+    }
+
+    .confirm {
+        margin-top: 20px;
+        background: #4a4a4a;
+        color: #dcdcdc;
+        font-weight: bold;
+        font-size: 24px;
+        border: none;
+        padding: 15px 60px;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .confirm:hover {
+        background: #5a5a5a;
+    }
+
+    /* CART LINK */
+    .cart-link {
+        position: relative;
+        cursor: pointer;
+        color: white;
+        font-size: 24px;
+    }
+
+    .cart-count {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: #00d0ff;
+        color: black;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    /* FOOTER */
+    footer {
+        text-align: center;
+        background: #0a0a0a;
+        border-top: 1px solid #1a1a1a;
+        padding: 18px 60px;
+        color: #9d9d9d;
+        font-size: 14px;
+        margin-top: 40px;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:900px){
+        .signup-container, .login-container {
+            flex-direction: column;
+            text-align: center;
+            padding: 50px 20px;
+        }
+        .checkout-container {
+            flex-direction: column;
+            padding: 20px;
+        }
+        .checkout-left, .checkout-right {
+            width: 100%;
+        }
+        .input-box, .payments {
+            width: 100%;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR (shared across all pages) -->
+<div class="navbar">
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50'%3E%3Crect fill='%2300d0ff' width='50' height='50' rx='8'/%3E%3Ctext x='25' y='35' font-size='32' font-weight='bold' text-anchor='middle' fill='%23000'%3EH%3C/text%3E%3C/svg%3E" alt="Logo">
+    <span class="navbar-title">Hi Tech Gadgets</span>
+    <div class="nav-links">
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('products')">Products</a>
+        <a onclick="showPage('bestselling')">Top Selling</a>
+        <a onclick="showPage('login')">Login</a>
+        <a class="cart-link" onclick="showPage('cart')">
+            🛒
+            <span class="cart-count" id="cartCount">0</span>
+        </a>
+    </div>
+</div>
+
+<!-- HOME PAGE -->
+<div id="home" class="page active">
+    <div class="home-main">
+        <div class="image-box">
+            <img src="C:\Users\Abdullah\Downloads\HTG.png" alt="HiTech Gadgets Logo" style="width:100%; height:100%; object-fit:contain;">
+        </div>
+        <div class="text-box">
+            <h1>HI Tech Gadgets</h1>
+            <h3>Welcome to the Future of Innovation</h3>
+            <p>
+                Explore the latest high-tech gadgets designed to upgrade your lifestyle.
+                Our collection brings you cutting-edge devices, smart solutions,
+                and the newest trends in technology—all in one place.
+            </p>
+            <button class="explore-btn" onclick="showPage('login')">EXPLORE</button>
+        </div>
+    </div>
+</div>
+
+<!-- PRODUCTS PAGE -->
+<div id="products" class="page">
+    <h1 class="products-title">PRODUCTS</h1>
+    <div class="products-container">
+        <div class="card">
+            <img src = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvNed2k0j9L2x1Xlx7-IrF9vB6UkliZKJIjg&s" alt="HP Elitebook">
+            <h3>HP Elitebook 7C</h3>
+            <div class="price">300 USD</div>
+            <button class="add-btn" onclick="addToCart('HP Elitebook 7C', 300)">Add to cart</button>
+        </div>
+
+        <div class="card">
+            <img src =" https://images.priceoye.pk/samsung-galaxy-buds3-pro-pakistan-priceoye-rbita-500x500.webp " alt="Samsung Buds">
+            <h3>Samsung BUDS 3</h3>
+            <div class="price">249 USD</div>
+            <button class="add-btn" onclick="addToCart('Samsung BUDS 3', 249)">Add to cart</button>
+        </div>
+
+        <div class="card">
+            <img src = "https://www.mega.pk/items_images/ASUS+ROG+Strix+G16+Core+i7+13th+Generation+16GB+Ram+512GB+SSD+8GB+NVIDIA+RTX4060+Windows+11+Price+in+Pakistan%2C+Specifications%2C+Features_-_24370.webp" alt="ASUS ROG">
+            <h3>ASUS ROG STRIX G16</h3>
+            <div class="price">599 USD</div>
+            <button class="add-btn" onclick="addToCart('ASUS ROG STRIX G16', 599)">Add to cart</button>
+        </div>
+
+        <div class="card">
+            <img src="https://bnwcollections.com/uploads/products/1672746579wt-3520-weifeng-img1-800x800-0-_11zon.webp"alt="Tripod">
+            <h3>WEIFENG 3250</h3>
+            <div class="price">599 USD</div>
+            <button class="add-btn" onclick="addToCart('WEIFENG 3250', 599)">Add to cart</button>
+        </div>
+
+        <div class="card">
+            <img src="https://pakistanstore.pk/wp-content/uploads/2021/06/NIA-X1-Headphone.jpg" alt="Headphone">
+            <h3>Xi HeadPhone</h3>
+            <div class="price">199 USD</div>
+            <button class="add-btn" onclick="addToCart('Xi HeadPhone', 199)">Add to cart</button>
+        </div>
+
+        <div class="card">
+            <img src="https://rasayi.kalpayfinancials.com/cdn/shop/files/iPhone_16_Pro_-_KalPay_-5380175.jpg?v=1731426464" alt="iPhone">
+            <h3>IPhone 16 PRO</h3>
+            <div class="price">999 USD</div>
+            <button class="add-btn" onclick="addToCart('IPhone 16 PRO', 999)">Add to cart</button>
+        </div>
+
+        <div class="card">
+            <img src="https://coveritup.com/cdn/shop/products/Layer41_d41b3ad6-cb8b-441c-adbf-3078fc731cd6.jpg?v=1738831606&width=800" alt="Case">
+            <h3>Phoniex Case</h3>
+            <div class="price">29 USD</div>
+            <button class="add-btn" onclick="addToCart('Phoniex Case', 29)">Add to cart</button>
+        </div>
+
+        <div class="card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlVx7aNFliHw_tqpP_9FgC9huMKwkWfSrAog&s" alt="Mouse">
+            <h3>Razer Basilisk</h3>
+            <div class="price">79 USD</div>
+            <button class="add-btn" onclick="addToCart('Razer Basilisk', 79)">Add to cart</button>
+        </div>
+    </div>
+</div>
+
+<!-- BESTSELLING PAGE -->
+<div id="bestselling" class="page">
+    <h1 class="bestselling-title">OUR BESTSELLER OF 2025</h1>
+    <div class="products-container">
+        <div class="card">
+            <img src = "https://www.mega.pk/items_images/ASUS+ROG+Strix+G16+Core+i7+13th+Generation+16GB+Ram+512GB+SSD+8GB+NVIDIA+RTX4060+Windows+11+Price+in+Pakistan%2C+Specifications%2C+Features_-_24370.webp" alt="ASUS ROG">
+            <h3>ASUS ROG STRIX G16</h3>
+            <div class="price">599 USD</div>
+            <i style="color: #00d0ff;">Bestseller</i><br>
+            <button class="add-btn" onclick="addToCart('ASUS ROG STRIX G16', 599)">Add to cart</button>
+        </div>
+
+        <div class="card">
+            <img src =" https://images.priceoye.pk/samsung-galaxy-buds3-pro-pakistan-priceoye-rbita-500x500.webp " alt="Samsung Buds">
+            <h3>Samsung BUDS 3</h3>
+            <div class="price">249 USD</div>
+            <i style="color: #00d0ff;">Bestseller</i><br>
+            <button class="add-btn" onclick="addToCart('Samsung BUDS 3', 249)">Add to cart</button>
+        </div>
+
+        <div class="card">
+            <img src = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvNed2k0j9L2x1Xlx7-IrF9vB6UkliZKJIjg&s" alt="HP Elitebook">
+            <h3>HP Elitebook 7C</h3>
+            <div class="price">300 USD</div>
+            <i style="color: #00d0ff;">Bestseller</i><br>
+            <button class="add-btn" onclick="addToCart('HP Elitebook 7C', 300)">Add to cart</button>
+        </div>
+    </div>
+</div>
+
+<!-- LOGIN PAGE -->
+<div id="login" class="page">
+    <div class="login-container">
+        <div class="image-box">
+            <img src="C:\Users\Abdullah\Downloads\HTG.png" alt="HiTech Gadgets Logo" style="width:100%; height:100%; object-fit:contain;">
+        </div>
+        <div class="login-box">
+            <h2>Login/Sign up</h2>
+            <input type="text" placeholder="Username" id="loginUsername">
+            <input type="password" placeholder="Password" id="loginPassword">
+            <button class="login-btn" onclick="login()">Login now!!</button>
+            <div class="signup-text">
+                Don't have an account?<br><br>
+                <button class="signup-btn" onclick="showPage('signup')">Sign up!!</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SIGNUP PAGE -->
+<div id="signup" class="page">
+    <div class="signup-container">
+        <div class="image-box">
+            <img src="C:\Users\Abdullah\Downloads\HTG.png" alt="HiTech Gadgets Logo" style="width:100%; height:100%; object-fit:contain;">
+        </div>
+        <div class="form-box">
+            <h2>Sign up</h2>
+            <input class="input" type="text" placeholder="Email" id="signupEmail">
+            <input class="input" type="text" placeholder="Username" id="signupUsername">
+            <div class="password-row">
+                <input id="pass1" type="password" placeholder="Password">
+                <span onclick="togglePassword('pass1', this)">👁</span>
+            </div>
+            <div class="password-row">
+                <input id="pass2" type="password" placeholder="Confirm Password">
+                <span onclick="togglePassword('pass2', this)">👁</span>
+            </div>
+            <button class="btn" onclick="signup()">Create Account!</button>
+        </div>
+    </div>
+</div>
+
+<!-- CART PAGE -->
+<div id="cart" class="page">
+    <h1 class="products-title">YOUR CART</h1>
+
+    <div class="cart-container" style="
+        width: 80%;
+        margin: 30px auto;
+        background: #2e2e2e;
+        padding: 20px;
+        border-radius: 8px;
+        color: white;">
+        
+        <div id="cartItemsList" style="font-size: 18px; line-height: 1.8;">
+            <!-- Items will be injected here -->
+        </div>
+
+        <h2 style="margin-top: 30px; text-align:right; color:white;">
+            Total: <span id="cartTotal" style="color:#00d0ff;">$0</span>
+        </h2>
+
+        <button onclick="showPage('checkout')" 
+            style="
+            background: white;
+            color: black;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+            float:right;">
+            PROCEED TO CHECKOUT
+        </button>
+
+        <div style="clear:both;"></div>
+    </div>
+</div>
+
+
+<!-- CHECKOUT PAGE -->
+<div id="checkout" class="page">
+    <div class="checkout-container">
+        <div class="checkout-left">
+            <h2>Shipping Details</h2>
+            <input class="input-box" type="text" placeholder="Full Name">
+            <input class="input-box" type="email" placeholder="Email">
+            <input class="input-box" type="text" placeholder="Contact Number">
+            <textarea class="input-box" placeholder="Shipping Address" ; resize:none;></textarea>
+
+            <h2>Payment Methods</h2>
+            <div class="payments">
+                <div class="pay-option" onclick="selectPayment(0)">
+                    <div class="radio fill" id="radio0"></div> Cash On Delivery
+                </div>
+                <div class="pay-option" onclick="selectPayment(1)">
+                    <div class="radio" id="radio1"></div> JazzCash
+                </div>
+                <div class="pay-option" onclick="selectPayment(2)">
+                    <div class="radio" id="radio2"></div> EasyPaisa
+                </div>
+                <div class="pay-option" onclick="selectPayment(3)">
+                    <div class="radio" id="radio3"></div> Debit/Credit Card
+                </div>
+            </div>
+        </div>
+
+        <div class="checkout-right">
+            <h2>Order Summary</h2>
+            <div class="summary-box">
+                <div class="summary-title" id="orderItems">Items in cart: 0</div>
+                <div class="summary-text">
+                    Subtotal: <span id="subtotal" style="color: #00d0ff;">$0</span><br><br>
+                    Delivery: <span style="color: #00d0ff;">$10</span>
+                </div>
+                <div class="summary-total">
+                    Total: <span id="totalPrice" style="color: #00d0ff;">$10</span>
+                </div>
+            </div>
+            <button class="confirm" onclick="confirmOrder()">Confirm Order</button>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER  -->
+<footer>
+    © Hi Tech Gadgets • All rights reserved 2025
+</footer>
+
+<script>
+// Shopping cart stored in memory
+let cart = [];
+let selectedPayment = 0;
+
+// Function to switch between pages
+function showPage(pageName) {
+    let pages = document.querySelectorAll('.page');
+    pages.forEach(page => {
+        page.classList.remove('active');
+    });
+    
+    document.getElementById(pageName).classList.add('active');
+    
+    // Update cart display when opening checkout
+    if (pageName === 'checkout') {
+        updateCheckoutSummary();
+    }
+
+    if (pageName === 'cart') {
+    updateCartPage();
+}
+
+}
+
+// Function to update cart count
+function updateCartCount() {
+    document.getElementById('cartCount').textContent = cart.length;
+}
+
+// Function to add items to cart
+function addToCart(productName, price) {
+    cart.push({
+        name: productName,
+        price: price
+    });
+    updateCartCount();
+    alert(productName + ' added to cart!');
+}
+
+// Function to update checkout summary
+function updateCheckoutSummary() {
+    let subtotal = 0;
+    cart.forEach(item => {
+        subtotal += item.price;
+    });
+    
+    let delivery = 10;
+    let total = subtotal + delivery;
+    
+    document.getElementById('orderItems').textContent = 'Items in cart: ' + cart.length;
+    document.getElementById('subtotal').textContent = '$' + subtotal;
+    document.getElementById('totalPrice').textContent = '$' + total;
+}
+
+// Function to select payment method
+function selectPayment(index) {
+    // Remove fill from all radios
+    for (let i = 0; i < 4; i++) {
+        document.getElementById('radio' + i).classList.remove('fill');
+    }
+    // Add fill to selected radio
+    document.getElementById('radio' + index).classList.add('fill');
+    selectedPayment = index;
+}
+
+// Function to confirm order
+function confirmOrder() {
+    if (cart.length === 0) {
+        alert('Your cart is empty!');
+        return;
+    }
+    
+    let paymentMethods = ['Cash On Delivery', 'JazzCash', 'EasyPaisa', 'Debit/Credit Card'];
+    alert('Order confirmed!\nPayment method: ' + paymentMethods[selectedPayment] + '\nThank you for shopping with Hi Tech Gadgets!');
+    
+    // Clear cart after order
+    cart = [];
+    updateCartCount();
+    showPage('products');
+}
+
+// Function to handle login
+function login() {
+    let username = document.getElementById('loginUsername').value;
+    let password = document.getElementById('loginPassword').value;
+    
+    if (username && password) {
+        alert('Welcome back, ' + username + '!');
+        showPage('products');
+    } else {
+        alert('Please enter username and password');
+    }
+}
+
+// Function to handle signup
+function signup() {
+    let email = document.getElementById('signupEmail').value;
+    let username = document.getElementById('signupUsername').value;
+    let pass1 = document.getElementById('pass1').value;
+    let pass2 = document.getElementById('pass2').value;
+    
+    if (!email || !username || !pass1 || !pass2) {
+        alert('Please fill in all fields');
+        return;
+    }
+    
+    if (pass1 !== pass2) {
+        alert('Passwords do not match!');
+        return;
+    }
+    
+    alert('Account created successfully! Welcome, ' + username + '!');
+    showPage('login');
+}
+
+// Function to toggle password visibility
+function togglePassword(inputId, icon) {
+    let field = document.getElementById(inputId);
+    if (field.type === 'password') {
+        field.type = 'text';
+        icon.textContent = '🙈';
+    } else {
+        field.type = 'password';
+        icon.textContent = '👁';
+    }
+}
+
+// Start on home page
+showPage('home');
+
+//fucntion for cart 
+function updateCartPage() {
+    let container = document.getElementById('cartItemsList');
+    let total = 0;
+
+    container.innerHTML = "";
+
+    if (cart.length === 0) {
+        container.innerHTML = "<p>Your cart is empty.</p>";
+        document.getElementById('cartTotal').textContent = "$0";
+        return;
+    }
+
+    cart.forEach((item, index) => {
+        total += item.price;
+
+        container.innerHTML += `
+            <div style="
+                padding: 12px;
+                border-bottom: 1px solid #444;">
+                <strong>${item.name}</strong>
+                <span style="float:right; color:#00d0ff;">$${item.price}</span>
+            </div>
+        `;
+    });
+
+    document.getElementById('cartTotal').textContent = "$" + total;
+}
+
+</script>
+
+</body>
+</html>
